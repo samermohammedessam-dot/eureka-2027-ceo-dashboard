@@ -143,7 +143,7 @@ A separate cloud session was started from this branch, in a new container with n
 | `apply-to-project.sh` on a repo with an existing CLAUDE.md | Appended; existing text kept; second run skipped all | ✅ Verified |
 | Cloudflare copy from pinned commit | Byte-identical to the tested copy | ✅ Verified |
 | Skill ZIPs | humanizer 36 KB, security-audit 108 KB, taste 29 MB | ✅ Built / ⏳ upload not tested |
-| Fresh cloud container **with** the environment setup script | See the pull request description | ⏳ Pending the environment change |
+| Fresh cloud container **with** the environment setup script (new container, 10:40:02) | All 9 plugins at their pins before Claude started; humanizer ran; security-audit 34/0; hyperframes 0.10.4 | ✅ Verified |
 | Claude Desktop / local CLI on Windows or macOS | — | ⏳ Not tested |
 | claude.ai organization "Sync from GitHub" | Requires Team/Enterprise admin and its own repo | ⏳ Not tested |
 | Uploaded skills inside regular Claude chat | — | ⏳ Not tested |
