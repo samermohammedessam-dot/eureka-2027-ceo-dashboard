@@ -1,84 +1,87 @@
 # Eureka AI Toolkit
 
-حزمة أدوات Claude الخاصة بـ **Eureka Healthcare Development Experts**: 10 أدوات، كل واحدة مثبّتة على نسخة (commit) اتراجعت واتجربت. ما فيش أي أداة بتتحدّث لوحدها.
+ده المصدر الرسمي الوحيد لأدوات Claude في **Eureka Healthcare Development Experts**. فيه الأدوات والإعدادات والمهارات الخاصة وطرق الشغل، وكل أداة مثبّتة على نسخة اتراجعت واتجربت. **ما فيش حاجة بتتحدّث لوحدها.**
 
-## محتويات الفولدر
+الإصدار الحالي: راجع ملف `VERSION`، والتغييرات في `CHANGELOG.md`.
 
-| الملف | وظيفته |
+## محتويات الـ repo
+| المسار | الوظيفة |
 |---|---|
-| `.claude-plugin/marketplace.json` | "المتجر" الخاص بإيوريكا: الأدوات العشرة، كل واحدة مثبّتة على commit محدد |
-| `setup.sh` | بيسطّب الأدوات على الجهاز أو الحاوية. آمن تشغّله أكتر من مرة |
+| `.claude-plugin/marketplace.json` | المتجر: 10 أدوات، كل واحدة متثبتة على commit محدد |
+| `setup.sh` | بيسطّب الأدوات على الجهاز. آمن تشغّله أكتر من مرة، وبيقبل `--check` و `--repin` |
+| `apply-to-project.sh` | بيضيف الحزمة لأي مشروع إيوريكا، أو يحدّثها بـ `--refresh` |
 | `cloud-environment-setup.sh` | السكريبت اللي بيتحط في إعدادات بيئة Claude Code على الويب |
-| `apply-to-project.sh` | بيضيف الحزمة لأي مشروع تاني من غير ما يمسح حاجة |
-| `CLAUDE.section.md` | قواعد "أنهي أداة لأنهي شغلانة" اللي بتتضاف لـ `CLAUDE.md` |
-| `build-skill-zips.sh` | بيعمل ملفات ZIP ترفعها على claude.ai عشان تشتغل في الشات العادي |
+| `build-skill-zips.sh` + `chat-skills/skills.txt` | بيعمل ملفات ZIP تترفع على Claude Chat |
+| `CLAUDE.section.md` | قواعد "أنهي أداة لأنهي شغلانة" |
+| `vendor/security-audit/` | نسخة Cloudflare المثبّتة، ومعاها الترخيص بتاعها |
+| `skills/` | مكان مهارات إيوريكا الخاصة |
+| `docs/` | دليل الأدوات وخطط الشغل |
+| `THIRD_PARTY_NOTICES.md` | تراخيص الأدوات الخارجية |
 
-## الأدوات والنسخ المثبّتة
+## الأدوات والنسخ
+| الأداة | اسم التسطيب | بادئة الأوامر | النسخة | commit |
+|---|---|---|---|---|
+| Superpowers | `superpowers` | `superpowers:` | 7.0.2 | `22f0b46` |
+| Matt Pocock Skills | `mattpocock-skills` | `mattpocock-skills:` | 1.3.2 | `fe3b143` |
+| Taste Skill | `taste-skill` | `taste-skill:` | 2.5.1 | `952435f` |
+| Impeccable | `impeccable` | `impeccable:` | 4.12.1 | `d0a9235` |
+| Anthropic example skills (5) | `example-skills` | `example-skills:` | — | `e4bb5d9` |
+| Humanizer | `humanizer` | `humanizer:` | 4.0.0 | `a32f244` |
+| Last30Days | `last30days` | `last30days:` | 4.8.1 | `28fc8d4` |
+| Claude SEO | `seo-suite` | **`claude-seo:`** ¹ | 2.7.1 | `b209a09` |
+| HyperFrames | `hyperframes` | `hyperframes:` | 0.10.5 (CLI 0.10.4) | `54cdf39` |
+| Cloudflare Security Audit | جوه كل مشروع | `security-audit` | — | `c1c8a8c` |
 
-| الأداة | اسم الـ plugin | النسخة | commit |
-|---|---|---|---|
-| Superpowers | `superpowers` | 7.0.2 | `22f0b46` |
-| Matt Pocock Skills | `mattpocock-skills` | 1.3.2 | `fe3b143` |
-| Taste Skill | `taste-skill` | 2.5.1 | `952435f` |
-| Impeccable | `impeccable` | 4.12.1 | `d0a9235` |
-| Anthropic example skills (5 بس، من غير تكرار) | `example-skills` | — | `e4bb5d9` |
-| Humanizer | `humanizer` | 4.0.0 | `a32f244` |
-| Last30Days | `last30days` | 4.8.1 | `28fc8d4` |
-| Claude SEO | `seo-suite` ¹ | 2.7.1 | `b209a09` |
-| HyperFrames | `hyperframes` | skills 0.10.5 / CLI 0.10.4 | `54cdf39` |
-| Cloudflare Security Audit | `security-audit` ² | — | `c1c8a8c` |
-
-¹ اسم التسطيب `seo-suite` (لأن الأسماء اللي بتبدأ بـ `claude-` محجوزة في المتاجر الخاصة)، بس **الأوامر نفسها اسمها `claude-seo:`** زي `/claude-seo:seo-audit`، وده اللي اتأكد في جلسة جديدة.
-² Cloudflare بيتحط **جوه كل مشروع** في `.claude/skills/security-audit`، فبيرجع لوحده مع أي clone. موجود كمان في المتجر للاستخدام على مستوى الحساب.
-
-## التحديث (يدوي ومتراجَع بس)
-1. اقرا الـ release notes والكود الجديد للأداة.
-2. غيّر الـ `sha` (والـ `version`) بتاعها في `marketplace.json` واعمل Pull Request.
-3. بعد الموافقة شغّل: `bash eureka-ai-toolkit/setup.sh --repin`
-
-`setup.sh` العادي **عمره ما بيحدّث** حاجة. لو لقى نسخة مختلفة عن المثبّتة بيقولك بس.
+¹ اسم التسطيب `seo-suite`، لأن الأسماء اللي بتبدأ بـ `claude-` محجوزة في المتاجر الخاصة. بس الأوامر بتفضل باسمها الأصلي `claude-seo:`، زي `/claude-seo:seo-audit`. ده اتأكد في جلسة سحابية جديدة.
 
 ---
 
-## إزاي تستخدم الأدوات في كل مكان
+## التفعيل: كل منصة لوحدها
 
-### 1) Claude Code على الويب (claude.ai/code)
-**مرة واحدة بس:** الـ setup script بتاع البيئة لازم يكون فيه محتوى `cloud-environment-setup.sh`. (Claude طلب موافقتك عليه في الجلسة دي. لو ما اتعملش، افتح claude.ai/code ← إعدادات البيئة ← Setup script والصق المحتوى.)
+### Claude Code على الويب
+1. **مرة واحدة:** بيئة Claude Code لازم يكون فيها setup script بمحتوى `cloud-environment-setup.sh`. ده متعمل في بيئتك الـ Default.
+2. **كل مرة:** افتح جلسة على أي repo فيه فولدر `eureka-ai-toolkit/`، أو على الـ repo ده نفسه. الأدوات بتتسطّب لوحدها قبل ما Claude يبدأ. ✅ **اتجرّب.**
 
-**كل مرة:** افتح جلسة جديدة على أي repo فيه فولدر `eureka-ai-toolkit/`. الأدوات بتتسطّب قبل ما Claude يبدأ (حوالي 30 ثانية).
+### Claude Desktop (تبويب Code) أو Claude Code على جهازك
+- **مرة واحدة على كل جهاز:** افتح أي مشروع فيه الحزمة واكتب:
+  ```
+  Run bash eureka-ai-toolkit/setup.sh and show me the result.
+  ```
+  وبعدها افتح جلسة جديدة. الأدوات هتشتغل في **كل مشاريع الجهاز**. ⏳ **لسه ما اتجربش** على ويندوز ولا ماك (على ويندوز محتاج Git Bash).
 
-**اكتب مثلاً:** `/impeccable polish the dashboard`
+### Claude Chat (claude.ai والموبايل وتبويب Chat في Desktop)
+الشات العادي بيشغّل **Skills** بس، ومابيشغّلش plugins.
+1. نزّل ملفات الـ ZIP من صفحة **Releases** في الـ repo ده، أو اطلب من Claude Code: `Run bash build-skill-zips.sh dist`
+2. على claude.ai روح لـ **Customize ← Skills ← Upload a skill** وارفع كل ملف.
+3. فعّل المهارة. بعدها هتشتغل لوحدها لما الطلب يناسبها.
 
-### 2) Claude Desktop (تبويب Code) أو Claude Code على جهازك
-**مرة واحدة على كل جهاز:** افتح المشروع واكتب لـ Claude:
+| مهارة للشات | تستخدمها في إيه | مثال تكتبه |
+|---|---|---|
+| `humanizer` | تخلّي الكلام طبيعي مش آلي | `Humanize this LinkedIn post: …` |
+| `brainstorming` | تطوير فكرة أو مشروع أو برنامج تدريبي | `Let's brainstorm a hospital accreditation readiness service.` |
+| `grilling` | تختبر خطة بأسئلة صعبة | `Grill me on my plan to launch a JCI consulting package.` |
+| `security-audit` | مراجعة أمنية لكود بتلزقه في الشات | `Security review this code: …` |
+
+> ⏳ الرفع والاستخدام في الشات **لسه ما اتجربوش**. الملفات عدّت فحص Anthropic للمهارات (skill validator) وفيها التراخيص بتاعتها.
+> ℹ️ المهارات المرفوعة بتتزامن كمان مع Claude Code، فممكن تلاقي `humanizer` مرتين هناك. ده متوقع ومش بيضر.
+> ❌ Taste Skill (40MB) و Impeccable و SEO و Last30Days و HyperFrames معمولين لـ Claude Code بس.
+
+---
+
+## إضافة الحزمة لمشروع
+من جلسة Claude Code فيها الـ repo ده والمشروع التاني:
 ```
-Run bash eureka-ai-toolkit/setup.sh and show me the result.
+Run bash apply-to-project.sh ../<project-folder> and show me git status in that project.
 ```
-وبعدين افتح جلسة جديدة. الأدوات بتتسطّب على **مستوى الجهاز**، يعني بتشتغل في كل مشاريعك على الجهاز ده.
+**تحديث مشروع لإصدار أحدث من الحزمة:** `bash apply-to-project.sh ../<project> --refresh`. بعدها راجع `git diff` قبل الـ commit، وده بيكون موافقتك.
 
-> ⚠️ على ويندوز، السكريبت محتاج Git Bash. ده **لسه ما اتجربش** على ويندوز ولا ماك.
+## تحديث أداة (موافقة يدوية بس)
+1. راجع الـ release notes والكود الجديد بتاع الأداة.
+2. غيّر الـ `sha` والـ `version` في `marketplace.json`، وزوّد `VERSION`، واكتب في `CHANGELOG.md`.
+3. افتح Pull Request. **ما يتعملش merge غير بموافقتك.**
+4. بعد الـ merge: `apply-to-project.sh --refresh` لكل مشروع، وبعدين `setup.sh --repin`.
 
-### 3) GitHub repo جديد
-في جلسة جوه المشروع الحالي، اكتب لـ Claude:
-```
-Apply the Eureka AI toolkit to <path-of-new-project> using eureka-ai-toolkit/apply-to-project.sh, then show me git status.
-```
-السكريبت بيضيف 3 حاجات: فولدر الحزمة، وCloudflare، وقسم في `CLAUDE.md`. **مش بيمسح ولا بيغيّر** أي حاجة موجودة. بعدها اعمل commit.
-
-### 4) Claude Chat العادي (claude.ai والموبايل وتبويب Chat في Desktop)
-الشات العادي **مش بيشغّل plugins**، بس بيشغّل **Skills** مرفوعة على حسابك:
-1. اطلب من Claude Code: `Run bash eureka-ai-toolkit/build-skill-zips.sh ./zips`
-2. على claude.ai روح لـ **Customize ← Skills ← Upload a skill** وارفع كل ملف ZIP.
-3. الـ Skills دي بتتزامن كمان مع Claude Code (نسخة 2.1.273 أو أحدث).
-
-| مهارة | تنفع في الشات؟ |
-|---|---|
-| Humanizer | ✅ متوقّع يشتغل كويس (تعليمات بس). **لسه ما اترفعش ولا اتجرّب** |
-| Taste Skill | ⚠️ الملف 29MB، ولسه ما اتأكدناش من حد حجم الرفع |
-| Security Audit | ⚠️ ممكن ينفع لمراجعة كود بتلزقه في الشات، بس مش لفحص repo كامل |
-| Superpowers و Matt Pocock و Impeccable و SEO و Last30Days و HyperFrames | ❌ معمولين لـ Claude Code (محتاجين ملفات وأوامر وأدوات سطر أوامر) |
-
-### على مستوى الحساب كله (اختياري، للمؤسسات)
-لو حسابك **Team أو Enterprise** وإنت Admin: انقل فولدر `eureka-ai-toolkit` لـ repo مستقل (يكون `.claude-plugin/marketplace.json` في الجذر). بعدها من **Organization settings ← Plugins ← Sync from GitHub** اختار الـ repo ده. كده الأدوات توصل لكل أعضاء المؤسسة في كل المنتجات.
-
-> **لسه ما اتجربش:** لسه ما اتأكدناش إن حسابك فيه الصلاحية دي.
+## ممنوعات
+- Claude Mem أو أي أداة مش في المتجر، إلا بعد مراجعة وموافقة.
+- أي بيانات مرضى أو عملاء حقيقية، في أي مرحلة.
+- أي API keys أو كلمات سر جوه الـ repo.
