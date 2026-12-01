@@ -1,0 +1,74 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eureka-ai-toolkit",
+  "description": "Eureka Healthcare Development Experts - curated, version-pinned AI toolkit. Every plugin is locked to a reviewed commit; nothing updates until this file is changed and reviewed.",
+  "owner": { "name": "Eureka Healthcare Development Experts" },
+  "plugins": [
+    {
+      "name": "superpowers",
+      "description": "Structured product development: brainstorm, plan, TDD, debug, verify. (obra/superpowers v7.0.2)",
+      "version": "7.0.2",
+      "source": { "source": "url", "url": "https://github.com/obra/superpowers.git", "sha": "22f0b463e7a5e579904dd6211a520321035526f7" }
+    },
+    {
+      "name": "mattpocock-skills",
+      "description": "Requirements grilling, specs, tickets, diagnosis, teaching. (mattpocock/skills v1.3.2)",
+      "version": "1.3.2",
+      "source": { "source": "github", "repo": "mattpocock/skills", "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643" }
+    },
+    {
+      "name": "taste-skill",
+      "description": "Initial visual direction for websites and landing pages. (Leonxlnx/taste-skill v2.5.1)",
+      "version": "2.5.1",
+      "source": { "source": "github", "repo": "Leonxlnx/taste-skill", "sha": "952435f63acece7d2fcb4b4d3c1786c1c43603e0" },
+      "strict": false,
+      "skills": ["./skills/taste-skill"]
+    },
+    {
+      "name": "impeccable",
+      "description": "Design refinement, critique and anti-pattern detection; best for dashboards. (pbakaus/impeccable v4.12.1)",
+      "version": "4.12.1",
+      "source": { "source": "git-subdir", "url": "https://github.com/pbakaus/impeccable.git", "path": "plugin", "sha": "d0a9235405a0e7878f6dc674679806d580fd5d8e" }
+    },
+    {
+      "name": "example-skills",
+      "description": "Anthropic example skills: frontend-design, webapp-testing, doc-coauthoring, mcp-builder and more. (anthropics/skills @e4bb5d9)",
+      "version": "e4bb5d9",
+      "source": { "source": "github", "repo": "anthropics/skills", "sha": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba" },
+      "strict": false,
+      "skills": ["./skills/doc-coauthoring", "./skills/frontend-design", "./skills/internal-comms", "./skills/mcp-builder", "./skills/webapp-testing"]
+    },
+    {
+      "name": "humanizer",
+      "description": "Removes AI-sounding patterns from prose. (blader/humanizer v4.0.0)",
+      "version": "4.0.0",
+      "source": { "source": "github", "repo": "blader/humanizer", "sha": "a32f24407364c74c812b43c15926d638bee1e072" }
+    },
+    {
+      "name": "last30days",
+      "description": "Market research across the last 30 days of Reddit, HN, GitHub and more. (mvanhorn/last30days-skill v4.8.1)",
+      "version": "4.8.1",
+      "source": { "source": "github", "repo": "mvanhorn/last30days-skill", "sha": "28fc8d4f40f8a9b53278e562075b78fe333ee417" }
+    },
+    {
+      "name": "seo-suite",
+      "description": "Technical SEO, schema, local SEO, content and GEO audits. (AgriciDaniel/claude-seo v2.7.1)",
+      "version": "2.7.1",
+      "source": { "source": "github", "repo": "AgriciDaniel/claude-seo", "sha": "b209a0976b2bf5b1363c537c2505a53c2680316f" }
+    },
+    {
+      "name": "hyperframes",
+      "description": "HTML-to-video production: marketing and training videos. CLI runs via npx hyperframes@0.10.4. (heygen-com/hyperframes v0.10.5 skills)",
+      "version": "0.10.5",
+      "source": { "source": "github", "repo": "heygen-com/hyperframes", "sha": "54cdf397dfc8193637815e9e8e959d30bdc572e3" }
+    },
+    {
+      "name": "security-audit",
+      "description": "Cloudflare deep security audit skill, packaged as a plugin so it travels with your account and projects. (cloudflare/security-audit-skill @c1c8a8c)",
+      "version": "c1c8a8c",
+      "source": { "source": "github", "repo": "cloudflare/security-audit-skill", "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8" },
+      "strict": false,
+      "skills": ["./skills/security-audit"]
+    }
+  ]
+}
