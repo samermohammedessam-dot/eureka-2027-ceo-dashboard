@@ -9,7 +9,7 @@
 فيه طريقتين، والاتنين شغالين:
 
 1. **بالأمر المباشر:** اكتب `/` وبعدها اسم المهارة، مثلاً:
-   `/impeccable` أو `/superpowers:brainstorming` أو `/seo-suite:seo-audit`
+   `/impeccable` أو `/superpowers:brainstorming` أو `/claude-seo:seo-audit`
 2. **بالكلام العادي:** اكتب طلبك بالإنجليزي واذكر اسم الأداة، مثلاً:
    *"Use Impeccable to polish this dashboard."*
    Claude هيختار المهارة ويشغّلها لوحده.
@@ -34,7 +34,7 @@
 | **Word / PowerPoint / Excel / PDF** *(موجودة من قبل)* | إنشاء وتعديل ملفات Office و PDF | `anthropic-skills:docx` · `pptx` · `xlsx` · `pdf` · `skill-creator` | العروض والتقارير والجداول |
 | **Humanizer** | بيشيل "ريحة الذكاء الاصطناعي" من الكلام ويخليه طبيعي | `humanizer:humanizer` | قبل نشر أي بوست أو إيميل أو مقال |
 | **Last30Days** | بيبحث في آخر 30 يوم على Reddit و HN و GitHub وغيرها | `/last30days <topic>` | أبحاث السوق والترندات |
-| **Claude SEO** (`seo-suite`) | تحليل SEO كامل، Schema، محتوى، Local SEO | `seo-suite:seo-audit` · `seo-page` · `seo-schema` · `seo-local` · `seo-content` · `seo-geo` | المواقع وصفحات الخدمات |
+| **Claude SEO** (`seo-suite`) | تحليل SEO كامل، Schema، محتوى، Local SEO | `claude-seo:seo-audit` · `seo-page` · `seo-schema` · `seo-local` · `seo-content` · `seo-geo` | المواقع وصفحات الخدمات |
 | **HyperFrames** | بيعمل فيديوهات من HTML ويطلّعها MP4 | `hyperframes:hyperframes` · `slideshow` · `hyperframes-cli` | فيديوهات السوشيال والتدريب |
 | **Cloudflare Security Audit** | فحص أمني عميق للكود قبل النشر | `/security-audit` أو *"security audit this codebase"* | قبل أي إطلاق للعملاء |
 
@@ -53,8 +53,8 @@
 | تلميع وفحص التصميم | `impeccable` (خصوصاً الـ dashboards) | `design:design-critique` في نفس الوقت |
 | Word/PPT/Excel/PDF | `anthropic-skills:docx/pptx/xlsx/pdf` | — (`document-skills` ما اتنصّبش عمداً) |
 | Skill creator / canvas / themes | `anthropic-skills:*` | — (اتشال التكرار: `example-skills` بقى فيه 5 مهارات بس) |
-| SEO تقني | `seo-suite:*` | `marketing:seo-audit` |
-| محتوى صحي عربي و SEO | `anthropic-skills:mena-health-seo` + `seo-suite:seo-content` | — |
+| SEO تقني | `claude-seo:*` | `marketing:seo-audit` |
+| محتوى صحي عربي و SEO | `anthropic-skills:mena-health-seo` + `claude-seo:seo-content` | — |
 | أبحاث السوق | `last30days` (ترندات حديثة) / `anthropic-skills:deep-research` (بحث معمّق) | — |
 | فحص الأمان | `security-audit` (Cloudflare) قبل الإطلاق + `/security-review` على التعديلات | — |
 
@@ -100,7 +100,7 @@ Use hyperframes to make a 30-second vertical video (1080x1920) announcing our "A
 ```
 **SEO**
 ```
-/seo-suite:seo-audit https://<our-website> — then give me a prioritized fix list in simple language.
+/claude-seo:seo-audit https://<our-website> — then give me a prioritized fix list in simple language.
 ```
 **فحص أمني**
 ```

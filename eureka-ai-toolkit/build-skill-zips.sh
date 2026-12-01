@@ -23,6 +23,13 @@ for s in $SKILLS; do
   [ -n "$dir" ] || { echo "SKIP  $s (not found; run setup.sh first)"; continue; }
   rm -f "$OUT/$s.zip"
   stage="$(mktemp -d)"; cp -R "$dir" "$stage/$s"   # top folder must carry the skill name
+  # carry the upstream license with every redistributed copy
+  if [ ! -e "$stage/$s/LICENSE" ] && [ ! -e "$stage/$s/LICENSE.txt" ]; then
+    for lic in "$dir/LICENSE" "$dir/../LICENSE" "$dir/../../LICENSE" "$dir/../../../LICENSE"; do
+      [ -f "$lic" ] && { cp "$lic" "$stage/$s/LICENSE"; break; }
+    done
+  fi
+  [ -e "$stage/$s/LICENSE" ] || [ -e "$stage/$s/LICENSE.txt" ] || echo "WARN  $s: no LICENSE found to include"
   (cd "$stage" && zip -qr "$OUT/$s.zip" "$s" -x '*/.git/*' '*/node_modules/*' '*/.claude-plugin/*')
   rm -rf "$stage"
   echo "BUILT $OUT/$s.zip ($(du -h "$OUT/$s.zip" | cut -f1))"

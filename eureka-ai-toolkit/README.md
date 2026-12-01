@@ -28,7 +28,7 @@
 | HyperFrames | `hyperframes` | skills 0.10.5 / CLI 0.10.4 | `54cdf39` |
 | Cloudflare Security Audit | `security-audit` ² | — | `c1c8a8c` |
 
-¹ الاسم `claude-seo` محجوز لـ Anthropic في المتاجر الخاصة، فاتغيّر لـ `seo-suite`. الأوامر بقت: `/seo-suite:seo-audit`.
+¹ اسم التسطيب `seo-suite` (لأن الأسماء اللي بتبدأ بـ `claude-` محجوزة في المتاجر الخاصة)، بس **الأوامر نفسها اسمها `claude-seo:`** زي `/claude-seo:seo-audit`، وده اللي اتأكد في جلسة جديدة.
 ² Cloudflare بيتحط **جوه كل مشروع** في `.claude/skills/security-audit`، فبيرجع لوحده مع أي clone. موجود كمان في المتجر للاستخدام على مستوى الحساب.
 
 ## التحديث (يدوي ومتراجَع بس)

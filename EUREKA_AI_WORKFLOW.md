@@ -77,9 +77,9 @@
 **Prompt:** `Make a 20-second hyperframes video for Instagram Reels: "3 signs your hospital isn't accreditation-ready", bold captions, Eureka brand colors.`
 
 ## 9. تطوير المواقع و SEO
-`taste-skill` (الاتجاه) ← `superpowers` (بناء) ← `impeccable` (تلميع) ← `seo-suite:seo-audit` + `seo-schema` + `seo-local` ← `anthropic-skills:mena-health-seo` (محتوى عربي صحي)
+`taste-skill` (الاتجاه) ← `superpowers` (بناء) ← `impeccable` (تلميع) ← `claude-seo:seo-audit` + `seo-schema` + `seo-local` ← `anthropic-skills:mena-health-seo` (محتوى عربي صحي)
 
-**Prompt:** `/seo-suite:seo-audit <site-url> then create MedicalOrganization + Service schema and an Arabic/English content plan for our accreditation services pages.`
+**Prompt:** `/claude-seo:seo-audit <site-url> then create MedicalOrganization + Service schema and an Arabic/English content plan for our accreditation services pages.`
 
 ## 10. اختبار البرامج والفحص الأمني
 | المرحلة | الأداة |
@@ -104,6 +104,6 @@
 | عرض / تقرير / شيت | `pptx` / `docx` / `xlsx` |
 | كلام طبيعي مش آلي | `humanizer` |
 | أعرف الترند | `last30days` |
-| SEO | `seo-suite:seo-audit` |
+| SEO | `claude-seo:seo-audit` |
 | فيديو | `hyperframes` |
 | أطمن على الأمان | `security-audit` |

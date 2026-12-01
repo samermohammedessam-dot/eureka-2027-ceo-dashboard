@@ -129,7 +129,7 @@ A separate cloud session was started from this branch, in a new container with n
 - `eureka-ai-toolkit/build-skill-zips.sh`: builds skill ZIPs for claude.ai (chat / Desktop).
 - The old, unpinned project-scope plugins and `.claude/settings.json` were removed to avoid duplicates. The same commits are now installed from the Eureka marketplace.
 - `example-skills` now carries only the 5 skills that aren't already in your account (no more duplicates of skill-creator, canvas-design, etc.).
-- `claude-seo` is published in the toolkit as **`seo-suite`** (the name `claude-seo` is reserved). Commands: `/seo-suite:seo-audit`.
+- `claude-seo` is installed as **`seo-suite@eureka-ai-toolkit`** (marketplace names starting with `claude-` are reserved), but its skills keep the upstream prefix: **`/claude-seo:seo-audit`** (verified in a fresh session).
 
 ### 7.3 Verification matrix
 | Check | Result | Status |

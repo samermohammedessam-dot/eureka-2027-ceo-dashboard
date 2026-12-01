@@ -45,6 +45,7 @@ else
   [ "$got" = "$CF_SHA" ] || { echo "ABORT  security-audit commit mismatch ($got)" >&2; exit 1; }
   mkdir -p "$TARGET/.claude/skills"
   cp -R "$TMP/skills/security-audit" "$DEST"
+  cp "$TMP/LICENSE" "$DEST/LICENSE"   # MIT notice must travel with the copy
   echo "ADDED  .claude/skills/security-audit @ ${CF_SHA:0:10}"
 fi
 

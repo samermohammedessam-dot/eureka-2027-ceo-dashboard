@@ -34,8 +34,8 @@ Skills shown as `/name` are user-typed commands (they cannot be auto-invoked): s
 | Co-writing a long document, proposal or spec | `example-skills:doc-coauthoring` | |
 | Public-facing text (posts, emails, articles, proposals) | finish with `humanizer:humanizer` | |
 | Market trends, "what are people saying" | `last30days:last30days`; deep multi-source research: `anthropic-skills:deep-research` | |
-| SEO, schema, local SEO, AI-search visibility | `seo-suite:seo-audit`, `seo-page`, `seo-schema`, `seo-local`, `seo-geo` | `marketing:seo-audit` |
-| Arabic healthcare content and SEO | `anthropic-skills:mena-health-seo` + `seo-suite:seo-content` | |
+| SEO, schema, local SEO, AI-search visibility | `claude-seo:seo-audit`, `seo-page`, `seo-schema`, `seo-local`, `seo-geo` | `marketing:seo-audit` |
+| Arabic healthcare content and SEO | `anthropic-skills:mena-health-seo` + `claude-seo:seo-content` | |
 | Marketing or training video, animated slides | `hyperframes:hyperframes` (CLI pinned: `npx -y hyperframes@0.10.4`) | |
 | Security review before release | `security-audit` (full audit); for a single diff: `/security-review` | |
 | Training course design / quizzes | `pptx` / `docx`; suggest the user type `/mattpocock-skills:teach` or `/mattpocock-skills:to-questionnaire` | |
@@ -44,6 +44,6 @@ Skills shown as `/name` are user-typed commands (they cannot be auto-invoked): s
 - **Accreditation / hospital audit app:** grilling (user may add /to-spec) → brainstorming → writing-plans → TDD → taste-skill → impeccable → webapp-testing → security-audit → verification-before-completion.
 - **Dashboard or report:** writing-plans → impeccable → webapp-testing; monthly deck: pptx.
 - **Proposal / feasibility study:** last30days or deep-research → docx + xlsx → humanizer.
-- **Website:** taste-skill → superpowers build → impeccable → seo-suite:seo-audit + seo-schema → security-audit.
+- **Website:** taste-skill → superpowers build → impeccable → claude-seo:seo-audit + seo-schema → security-audit.
 - **Social content / video:** last30days → draft → humanizer → hyperframes.
 <!-- EUREKA-AI-TOOLKIT:END -->
