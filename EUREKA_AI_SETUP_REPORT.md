@@ -105,3 +105,45 @@ No security protection was disabled and no permission check was bypassed.
 | Previously present (synced) | ~250 skills |
 
 See `EUREKA_AI_TOOLKIT_GUIDE.md` for which skill to use for what and how to avoid overlap.
+
+---
+
+## 7. Persistence and portability (Phase 6)
+
+### 7.1 What a brand-new cloud container restored with project settings alone
+A separate cloud session was started from this branch, in a new container with no shared disk.
+
+| Tool | Restored automatically? | Evidence |
+|---|---|---|
+| Cloudflare Security Audit (committed in `.claude/skills/`) | ✅ Yes | Listed as a skill; validator tests 34 pass / 0 fail |
+| HyperFrames CLI (`npx -y hyperframes@0.10.4`) + FFmpeg + Chrome | ✅ Yes | CLI printed 0.10.4; binaries present in the base image |
+| The 9 marketplace plugins (via `.claude/settings.json`) | ❌ **No** | `~/.claude/plugins/marketplaces` did not exist; no plugin namespaces in the skill list |
+
+**Conclusion:** project settings only *declare* plugins. A fresh cloud container does not install them. So the setup changed to:
+
+### 7.2 New design: the pinned Eureka AI Toolkit
+- `eureka-ai-toolkit/.claude-plugin/marketplace.json`: one marketplace and 10 plugins, each locked to the reviewed commit. Passes `claude plugin validate`.
+- `eureka-ai-toolkit/setup.sh`: idempotent, user-scope installer. Never updates on its own.
+- `eureka-ai-toolkit/cloud-environment-setup.sh`: the environment setup script for Claude Code on the web.
+- `eureka-ai-toolkit/apply-to-project.sh`: adds the toolkit, Cloudflare (pinned and verified) and the CLAUDE.md section to any repo. Never overwrites anything.
+- `eureka-ai-toolkit/build-skill-zips.sh`: builds skill ZIPs for claude.ai (chat / Desktop).
+- The old, unpinned project-scope plugins and `.claude/settings.json` were removed to avoid duplicates. The same commits are now installed from the Eureka marketplace.
+- `example-skills` now carries only the 5 skills that aren't already in your account (no more duplicates of skill-creator, canvas-design, etc.).
+- `claude-seo` is published in the toolkit as **`seo-suite`** (the name `claude-seo` is reserved). Commands: `/seo-suite:seo-audit`.
+
+### 7.3 Verification matrix
+| Check | Result | Status |
+|---|---|---|
+| Install into a completely empty Claude profile (separate HOME) | 10/10 installed; each commit matches its pin | ✅ Verified |
+| `setup.sh --check` on empty profile | Reports, changes nothing | ✅ Verified |
+| `setup.sh` run twice | Second run skips everything | ✅ Verified |
+| Simulated version drift | Reported "PIN MISMATCH", not updated | ✅ Verified |
+| `setup.sh --repin` | Restores pinned commit | ✅ Verified |
+| `cloud-environment-setup.sh` run from the checkout parent folder (as the cloud does) | 9 plugins installed in ~28 s | ✅ Verified (this container) |
+| `apply-to-project.sh` on a repo with an existing CLAUDE.md | Appended; existing text kept; second run skipped all | ✅ Verified |
+| Cloudflare copy from pinned commit | Byte-identical to the tested copy | ✅ Verified |
+| Skill ZIPs | humanizer 36 KB, security-audit 108 KB, taste 29 MB | ✅ Built / ⏳ upload not tested |
+| Fresh cloud container **with** the environment setup script | See the pull request description | ⏳ Pending the environment change |
+| Claude Desktop / local CLI on Windows or macOS | — | ⏳ Not tested |
+| claude.ai organization "Sync from GitHub" | Requires Team/Enterprise admin and its own repo | ⏳ Not tested |
+| Uploaded skills inside regular Claude chat | — | ⏳ Not tested |
