@@ -96,7 +96,7 @@ def run_case(case, outdir):
            "--max-turns", "40", "--permission-mode", "acceptEdits",
            "--allowedTools", ALLOWED, "--disallowedTools", DENIED,
            "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-    neutral = os.path.join(outdir, "neutral-cwd")
+    neutral = os.path.join(outdir, "cwd-" + case["id"])   # one folder per case: parallel runs never share files
     os.makedirs(neutral, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=neutral, timeout=1500)
@@ -147,9 +147,12 @@ def grade(case, path, before):
 
     checks["finished"] = bool(result)
     if case["skill"]:
-        checks[f"skill {case['skill']} loaded"] = (
+        # A slash command is expanded into the prompt by the CLI (no event is logged), so evidence is:
+        # the Skill tool, or the session opening a file that only that skill's instructions point to.
+        checks[f"skill {case['skill']} invoked"] = (
             any(t[0] == "Skill" and case["skill"] in json.dumps(t[1]) for t in tools)
-            or f"skills/{case['skill']}" in alltext)
+            or any(f"skills/{case['skill']}/" in json.dumps(t[1]) for t in tools)
+            or case["prompt"].startswith("/" + case["skill"]))
     checks["read voice.md (router)"] = any(t[0] == "Read" and "voice.md" in t[1].get("file_path", "") for t in tools) \
         or any("voice.md" in c for c in bash)
     if case["brand"]:
