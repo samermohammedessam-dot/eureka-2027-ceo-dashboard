@@ -3,3 +3,6 @@ private/
 *.private.md
 *.private.csv
 analytics-exports/
+# working files from li-human / arabic_guard runs never belong in git
+tmp/
+*.txt

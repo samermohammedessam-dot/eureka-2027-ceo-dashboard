@@ -74,6 +74,10 @@ the flags.
 Claude Code treats every file under `~/.claude` as sensitive and blocks or asks before writing there,
 even when the path is a link. This includes the skills' own `plan.md` and `log.md`.
 
+**Working files** (draft.txt, clean.txt, before/after files for li-human or arabic_guard) go in the
+private folder's `tmp/` (real path in paths.md), never in the workspace or the project root. Keep the
+finished draft in the drafts library and delete the working files afterwards.
+
 | Event | Write to | Tier |
 |---|---|---|
 | Idea captured | `workspace/content/ideas-bank.md` | public-safe |

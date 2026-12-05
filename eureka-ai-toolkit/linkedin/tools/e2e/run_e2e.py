@@ -167,7 +167,12 @@ def grade(case, path, before):
     for needle in case.get("must_contain", []):
         checks[f"contains {needle}"] = needle in out
     # language routing, judged on the files the scripts actually ran on
-    segs = [seg for c in bash for seg in re.split(r"&&|\|\||;|\|", c)]
+    # files written by heredoc inside Bash (cat > name <<'EOF' ... EOF) count as written files too
+    for c in bash:
+        for name, _tag, body in re.findall(r"cat\s*>\s*(\S+)\s*<<\s*'?(\w+)'?\n(.*?)\n\2", c, re.S):
+            written[name] = body
+    no_heredoc = [re.sub(r"<<\s*'?(\w+)'?\n.*?\n\1", "", c, flags=re.S) for c in bash]
+    segs = [seg for c in no_heredoc for seg in re.split(r"&&|\|\||;|\||\n", c)]
     ran_h = [c for c in segs if "humanize.py" in c or "detect.py" in c]
     ran_g = [c for c in segs if "arabic_guard.py" in c]
     h_on_ar = [c for c in ran_h for tok in c.split() if tok.endswith((".txt", ".md")) and ARABIC.search(file_text(tok))]
