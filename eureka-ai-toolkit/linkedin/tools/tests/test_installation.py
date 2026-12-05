@@ -184,6 +184,11 @@ class Config(unittest.TestCase):
         self.assertEqual(sorted(set(re.findall(r"^### (W\d+) ", wf, re.M)), key=lambda w: int(w[1:])),
                          [f"W{i}" for i in range(1, 14)])
 
+    def test_router_and_rules_say_to_write_through_real_paths(self):
+        self.assertIn("paths.md", read(os.path.join(LI, "voice.md")))
+        self.assertIn("paths.md", read(os.path.join(LI, "rules.md")))
+        self.assertTrue(os.path.isfile(os.path.join(LI, "paths.md")))
+
     def test_user_claude_md_carries_the_linkedin_block(self):
         self.assertIn("EUREKA-LINKEDIN:BEGIN", read(os.path.join(CFG, "CLAUDE.md")))
 

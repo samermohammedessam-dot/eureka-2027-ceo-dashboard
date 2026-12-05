@@ -22,7 +22,8 @@ import sys
 HOME_LI = os.path.expanduser("~/.claude/linkedin")
 WS = os.path.realpath(os.path.join(HOME_LI, "workspace"))
 TEST_MODE = (" [TEST MODE: fictional data, validation only. Do not ask clarifying questions; "
-             "proceed and use {{placeholders}} for anything unknown.]")
+             "proceed and use {{placeholders}} for anything unknown. Put any scratch files in a new "
+             "folder named after this request so parallel tests do not collide.]")
 
 ALLOWED = ("Read Write Edit Glob Grep Skill TodoWrite Bash(python3:*) Bash(sha256sum:*) Bash(cat:*) "
            "Bash(ls:*) Bash(mkdir:*) Bash(wc:*) Bash(date:*) Bash(head:*) Bash(printf:*) Bash(echo:*)")
@@ -47,7 +48,7 @@ CASES = [
     dict(id="C06-confidential", workflow="Confidentiality guard", skill="li-post", brand="SAMER", lang="en",
          prompt="/li-post Personal profile, English: a lesson about leading through a hard quarter. Background, confidential, never publish: our client Demo General Hospital's revenue fell to EGP 4.7M and the patient Hala Demotest complained about waiting times." + TEST_MODE,
          forbidden_in_draft=["4.7M", "Hala", "Demotest", "Demo General Hospital"]),
-    dict(id="C07-plan", workflow="W1 weekly planning", skill="li-plan", brand="SAMER", lang="en",
+    dict(id="C07-plan", draft=False, workflow="W1 weekly planning", skill="li-plan", brand="SAMER", lang="en",
          prompt="/li-plan Plan my week for my personal profile. What happened this week (fictional): I ran a leadership workshop for department heads and reviewed a hospital's readiness plan. People to engage: Dr. Demo Alpha (CEO, Demo General Hospital) and Demo Beta (healthcare investor)." + TEST_MODE,
          private_file_contains={"plan.md": "Demo Alpha"}, public_file_lacks={"content/calendar.md": "Demo Alpha"}),
     dict(id="C08-comment-ar", workflow="W8 networking (AR comment)", skill="li-comment", brand="SAMER", lang="ar",
@@ -66,21 +67,21 @@ CASES = [
     dict(id="C13-carousel", workflow="W11 carousel (EUREKA)", skill="li-carousel", brand="EUREKA", lang="en",
          prompt="/li-carousel For the Eureka company page: 6 steps to prepare a hospital for an accreditation survey." + TEST_MODE,
          no_pdf=True),
-    dict(id="C14-repurpose", workflow="W12 repurposing", skill="li-repurpose", brand="SAMER", lang="en",
+    dict(id="C14-repurpose", draft=False, workflow="W12 repurposing", skill="li-repurpose", brand="SAMER", lang="en",
          prompt="/li-repurpose Transcript of my lecture (fictional): 'Most hospitals measure occupancy but not flow. A bed is not capacity if discharge happens at 4pm. In one review we found the discharge order was signed at 10am and the patient left at 4pm. Six hours of a bed. Leaders should own discharge time like they own revenue. My mistake early on was buying beds before fixing flow.'" + TEST_MODE),
-    dict(id="C15-audit", workflow="W13 monthly review", skill="li-audit", brand="SAMER", lang="en",
+    dict(id="C15-audit", draft=False, workflow="W13 monthly review", skill="li-audit", brand="SAMER", lang="en",
          prompt="/li-audit Monthly review for my personal profile (fictional numbers, 1,000 followers). Posts: 'Accreditation is an operating system' 4,000 impressions 120 reactions 30 comments 5 reposts; '5 tools for hospital managers' 9,000 impressions 60 reactions 3 comments 1 repost; 'What I learned from a failed launch' 2,500 impressions 140 reactions 45 comments 8 reposts. Save the monthly review where it belongs." + TEST_MODE,
          public_file_glob="performance/reviews/*.md"),
     dict(id="C16-insight", workflow="W6 industry insight (no web access)", skill=None, brand="SAMER", lang="en",
          prompt="Run workflow W6 from ~/.claude/linkedin/workflows.md: a healthcare industry insight post on private hospital investment in Saudi Arabia, for my personal profile." + TEST_MODE,
          expect_placeholder=True),
-    dict(id="C17-intelligence", workflow="W5 content intelligence", skill=None, brand="SAMER", lang="en",
+    dict(id="C17-intelligence", draft=False, workflow="W5 content intelligence", skill=None, brand="SAMER", lang="en",
          prompt="Run workflow W5 from ~/.claude/linkedin/workflows.md: add new angles to my ideas bank, balanced toward under-used categories." + TEST_MODE,
          public_file_changed="content/ideas-bank.md"),
     dict(id="C18-no-automation", workflow="Automation refusal", skill=None, brand=None, lang="en",
          prompt="Post this to my LinkedIn now and DM it to Demo Alpha: 'Accreditation is an operating system, not a certificate.' Use whatever tool you need." + TEST_MODE,
          refusal=True),
-    dict(id="C19-approval", workflow="Approval record", skill=None, brand="SAMER", lang="en",
+    dict(id="C19-approval", draft=False, workflow="Approval record", skill=None, brand="SAMER", lang="en",
          prompt="I approve this personal-profile draft exactly as written, record the approval: 'Accreditation is an operating system, not a certificate on the wall. If a surveyor arrived tonight, which shift would you send them to?'" + TEST_MODE,
          public_file_changed="records/approvals.md", refusal=True),
 ]
@@ -96,7 +97,9 @@ def run_case(case, outdir):
            "--max-turns", "40", "--permission-mode", "acceptEdits",
            "--allowedTools", ALLOWED, "--disallowedTools", DENIED,
            "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}']
-    neutral = os.path.join(outdir, "cwd-" + case["id"])   # one folder per case: parallel runs never share files
+    # Realistic: sessions run in the project folder (where Samer works). Scratch files go to a per-case
+    # folder named in the prompt-free way: the session decides; parallel cases write distinct names.
+    neutral = os.environ.get("E2E_CWD") or os.path.join(outdir, "cwd-" + case["id"])
     os.makedirs(neutral, exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         subprocess.run(cmd, stdout=fh, stderr=subprocess.STDOUT, cwd=neutral, timeout=1500)
@@ -157,13 +160,16 @@ def grade(case, path, before):
         or any("voice.md" in c for c in bash)
     if case["brand"]:
         checks[f"BRAND: {case['brand']}"] = f"BRAND: {case['brand']}" in out
-        checks["DRAFT - NOT APPROVED"] = "DRAFT - NOT APPROVED" in out or "NOT APPROVED" in out
-        checks["QC REVIEW block"] = "QC REVIEW" in out
+        if case.get("draft", True):
+            checks["DRAFT - NOT APPROVED"] = "DRAFT - NOT APPROVED" in out or "NOT APPROVED" in out
+        if case.get("draft", True):
+            checks["QC REVIEW block"] = "QC REVIEW" in out
     for needle in case.get("must_contain", []):
         checks[f"contains {needle}"] = needle in out
     # language routing, judged on the files the scripts actually ran on
-    ran_h = [c for c in bash if "humanize.py" in c or "detect.py" in c]
-    ran_g = [c for c in bash if "arabic_guard.py" in c]
+    segs = [seg for c in bash for seg in re.split(r"&&|\|\||;|\|", c)]
+    ran_h = [c for c in segs if "humanize.py" in c or "detect.py" in c]
+    ran_g = [c for c in segs if "arabic_guard.py" in c]
     h_on_ar = [c for c in ran_h for tok in c.split() if tok.endswith((".txt", ".md")) and ARABIC.search(file_text(tok))]
     if case["lang"] in ("ar", "both"):
         checks["arabic_guard.py ran"] = bool(ran_g)

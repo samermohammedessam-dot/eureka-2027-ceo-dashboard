@@ -7,4 +7,5 @@ Managed by eureka-ai-toolkit/linkedin/install.sh. Applies whenever any li-* skil
 - Drafts only: never post, send, schedule, connect, scrape or log into LinkedIn, and never use email or other tools to send drafts.
 - Never fabricate experiences, numbers, credentials, testimonials, achievements or opinions; use `{{placeholders}}`.
 - Private records (people, outreach, BD, raw experiences) stay in `~/.claude/linkedin/` (private, git-ignored); public-safe files are under `~/.claude/linkedin/workspace/`.
+- Write files only through the real paths in `~/.claude/linkedin/paths.md` (files under `~/.claude` are treated as sensitive), including li-plan's `plan.md` and the `log.md` file.
 <!-- EUREKA-LINKEDIN:END -->

@@ -57,11 +57,23 @@ class FreshInstall(Sandbox):
         self.assertEqual(len([d for d in os.listdir(os.path.join(self.cfg, "skills")) if d.startswith("li-")]), 11)
         self.assertIn("EUREKA-LINKEDIN:BEGIN", read(os.path.join(self.cfg, "CLAUDE.md")))
 
+    def test_paths_md_lists_real_write_paths_outside_dot_claude(self):
+        self.run_install()
+        text = read(os.path.join(self.priv, "paths.md"))
+        self.assertIn(os.path.realpath(WS) + "/", text)
+        self.assertIn(os.path.realpath(self.priv) + "/plan.md", text)
+
+    def test_hand_edited_paths_md_is_kept(self):
+        write(os.path.join(self.priv, "paths.md"), "my own notes\n")
+        r = self.run_install()
+        self.assertEqual(read(os.path.join(self.priv, "paths.md")), "my own notes\n")
+        self.assertIn("KEPT", r.stderr)
+
     def test_second_run_changes_nothing(self):
         self.run_install()
         r = self.run_install()
         self.assertEqual(r.returncode, 0, r.stderr)
-        for word in ["INSTALLED", "LINKED", "BACKUP", "MOVED", "UPDATED"]:
+        for word in ["INSTALLED", "LINKED", "BACKUP", "MOVED", "UPDATED", "WROTE"]:
             self.assertNotIn(word, r.stdout)
 
     def test_check_mode_reports_and_changes_nothing(self):
