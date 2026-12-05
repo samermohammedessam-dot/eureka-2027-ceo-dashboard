@@ -118,40 +118,74 @@ class HumanizerScripts(unittest.TestCase):
 
 
 class Config(unittest.TestCase):
-    def test_config_files_installed(self):
+    def test_linkedin_home_is_a_link_to_the_private_folder(self):
+        self.assertTrue(os.path.islink(LI))
+        self.assertTrue(os.path.realpath(LI).endswith(os.path.join("linkedin-workspace", "private")))
+
+    def test_config_files_resolve_into_the_workspace(self):
         for f in ["voice.md", "rules.md", "workflows.md", "brands/samer.md", "brands/eureka.md",
-                  "brands/ivein.md", "tools/arabic_guard.py"]:
+                  "brands/ivein.md", "voice-profiles/personal-en.md", "voice-profiles/personal-ar.md",
+                  "voice-profiles/eureka.md", "voice-profiles/ivein.md", "tools/arabic_guard.py",
+                  "workspace/quality/review-checklist.md", "workspace/strategy/strategic-goals.md"]:
             with self.subTest(file=f):
                 self.assertTrue(os.path.isfile(os.path.join(LI, f)))
 
-    def test_voice_routes_to_every_brand_file_that_exists(self):
+    def test_skill_write_targets_are_private_regular_files(self):
+        for f in ["plan.md", "log.md", "networking-targets.md", "outreach-history.md", "bd-opportunities.md"]:
+            with self.subTest(file=f):
+                path = os.path.join(LI, f)
+                self.assertTrue(os.path.isfile(path) and not os.path.islink(path))
+
+    def test_voice_routes_to_every_brand_and_voice_profile(self):
         voice = read(os.path.join(LI, "voice.md"))
         for b in ["samer", "eureka", "ivein"]:
             self.assertIn(f"~/.claude/linkedin/brands/{b}.md", voice)
+        for v in ["personal-en", "personal-ar", "eureka", "ivein"]:
+            self.assertIn(f"~/.claude/linkedin/voice-profiles/{v}.md", voice)
         for tag in ["BRAND: SAMER", "BRAND: EUREKA", "BRAND: IVEIN"]:
             self.assertIn(tag, voice)
 
-    def test_rules_forbid_publishing_and_route_arabic(self):
+    def test_every_path_mentioned_in_the_router_exists(self):
+        voice = read(os.path.join(LI, "voice.md"))
+        for rel in set(re.findall(r"`(?:~/.claude/linkedin/)?(workspace/[\w/.-]+\.md)`", voice)):
+            with self.subTest(path=rel):
+                self.assertTrue(os.path.isfile(os.path.join(LI, rel)))
+
+    def test_rules_cover_drafts_truth_arabic_scores_and_qc(self):
         rules = read(os.path.join(LI, "rules.md"))
-        self.assertIn("DRAFT - NOT APPROVED", rules)
-        self.assertIn("arabic_guard.py", rules)
-        self.assertIn("Never fabricate", rules)
+        for needle in ["DRAFT - NOT APPROVED", "Never fabricate", "arabic_guard.py",
+                       "not proof of human authorship", "review-checklist.md", "privacy_check.py"]:
+            self.assertIn(needle, rules)
 
-    def test_brand_files_keep_identities_apart(self):
-        eureka = read(os.path.join(LI, "brands", "eureka.md"))
-        ivein = read(os.path.join(LI, "brands", "ivein.md"))
-        self.assertIn("Never cite iVein as a Eureka client", eureka)
-        self.assertIn("Sell Eureka services", ivein)
-        self.assertIn("MEDICAL REVIEW NEEDED", ivein)
+    def test_eureka_may_cite_approved_public_ivein_achievements_only(self):
+        eureka = " ".join(read(os.path.join(LI, "brands", "eureka.md")).split())
+        self.assertIn("including **iVein Clinics**", eureka)
+        self.assertIn("publicly announced and approved", eureka)
+        self.assertIn("Never disclose a client's confidential operational information", eureka)
+        self.assertNotIn("Never cite iVein as a Eureka client", eureka)
 
-    def test_every_workflow_names_a_real_skill(self):
+    def test_personal_brand_is_not_an_ad_channel_and_mix_sums_to_100(self):
+        samer = read(os.path.join(LI, "brands", "samer.md"))
+        self.assertIn("not an advertising channel", samer)
+        goals = read(os.path.join(LI, "workspace", "strategy", "strategic-goals.md"))
+        shares = [int(x) for x in re.findall(r"^\| E\d [^|]+\| (\d+)% \|", goals, re.M)]
+        self.assertEqual(shares, [35, 25, 15, 15, 10])
+
+    def test_qc_checklist_has_the_ten_checks(self):
+        qc = read(os.path.join(LI, "workspace", "quality", "review-checklist.md"))
+        for c in ["Authenticity", "Strategic relevance", "Audience fit", "Originality", "Factual accuracy",
+                  "Executive positioning", "Readability", "Confidentiality", "Brand consistency", "Call to action"]:
+            self.assertIn(c, qc)
+
+    def test_every_workflow_names_a_real_skill_and_all_13_exist(self):
         wf = read(os.path.join(LI, "workflows.md"))
         for cmd in set(re.findall(r"/li-[a-z]+", wf)):
             self.assertIn(cmd[1:], NAMES)
-        for w in ["Weekly content planning", "Executive thought leadership", "Bilingual content",
-                  "Qualified B2B lead generation", "Professional networking",
-                  "Personalized outreach", "Educational carousels", "Monthly performance analysis"]:
-            self.assertIn(w, wf)
+        self.assertEqual(sorted(set(re.findall(r"^### (W\d+) ", wf, re.M)), key=lambda w: int(w[1:])),
+                         [f"W{i}" for i in range(1, 14)])
+
+    def test_user_claude_md_carries_the_linkedin_block(self):
+        self.assertIn("EUREKA-LINKEDIN:BEGIN", read(os.path.join(CFG, "CLAUDE.md")))
 
 
 class Safety(unittest.TestCase):

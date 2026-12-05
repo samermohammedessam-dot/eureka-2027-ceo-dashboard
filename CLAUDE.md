@@ -57,3 +57,12 @@ Skills shown as `/name` are user-typed commands (they cannot be auto-invoked): s
 - **Website:** taste-skill → superpowers build → impeccable → claude-seo:seo-audit + seo-schema → security-audit.
 - **Social content / video:** last30days → draft → humanizer → hyperframes.
 <!-- EUREKA-AI-TOOLKIT:END -->
+
+<!-- EUREKA-LINKEDIN:BEGIN -->
+## LinkedIn growth system (Samer / Eureka / iVein)
+- LinkedIn work uses the 11 `li-*` skills (`/li-plan`, `/li-post`, `/li-comment`, `/li-reply`, `/li-dm`, `/li-inbox`, `/li-profile`, `/li-carousel`, `/li-repurpose`, `/li-audit`, `li-human`). Workflows: `linkedin-workspace/workflows.md`.
+- For LinkedIn drafts this replaces the "Public-facing text → `humanizer:humanizer`" row: English uses `li-human`, Arabic uses `~/.claude/linkedin/tools/arabic_guard.py`. Never both.
+- Always read `~/.claude/linkedin/voice.md` (brand router) and `rules.md` first. Drafts only: never post, send, schedule, scrape or log into LinkedIn.
+- Public-safe data lives in `linkedin-workspace/` (git). Private records (people, outreach, BD, raw experiences) live in `linkedin-workspace/private/` (git-ignored). Run `python3 eureka-ai-toolkit/linkedin/tools/privacy_check.py` before committing workspace changes.
+- Setup is automatic through `eureka-ai-toolkit/setup.sh`. Manual: `bash eureka-ai-toolkit/linkedin/install.sh`.
+<!-- EUREKA-LINKEDIN:END -->

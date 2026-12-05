@@ -1,0 +1,5 @@
+# Private tier: never committed. See README.md.
+private/
+*.private.md
+*.private.csv
+analytics-exports/

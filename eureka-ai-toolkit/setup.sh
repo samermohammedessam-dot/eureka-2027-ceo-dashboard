@@ -39,6 +39,14 @@ done
 say()  { [ "$QUIET" = 1 ] || echo "$@"; }
 warn() { echo "[eureka-ai-toolkit] $*" >&2; }
 
+# 0. LinkedIn agent skills + workspace links (needs neither the Claude CLI nor Node, so it runs first;
+#    all logic lives in linkedin/install.sh, which never overwrites local files)
+LI_RC=0
+if [ -f "$DIR/linkedin/install.sh" ]; then
+  LI_FLAGS=""; [ "$QUIET" = 1 ] && LI_FLAGS="--quiet"; [ "$MODE" = "check" ] && LI_FLAGS="$LI_FLAGS --check"
+  bash "$DIR/linkedin/install.sh" $LI_FLAGS || { warn "linkedin-agent reported issues (see above)"; LI_RC=1; }
+fi
+
 command -v claude >/dev/null 2>&1 || { warn "Claude Code CLI not found; nothing to do."; exit 0; }
 command -v node   >/dev/null 2>&1 || { warn "Node.js not found; it is needed to read the manifest."; exit 1; }
 [ -f "$MANIFEST" ] || { warn "Manifest missing: $MANIFEST"; exit 1; }
@@ -107,4 +115,5 @@ command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 
 say "HYPERFRAMES  CLI is pinned: run it as 'npx -y $HYPERFRAMES_CLI <command>'"
 
 [ "$MODE" = "check" ] || say "Done. Start a NEW Claude Code session (or run /reload-plugins) to load the plugins."
+[ "$LI_RC" = 0 ] || rc=1
 exit $rc
